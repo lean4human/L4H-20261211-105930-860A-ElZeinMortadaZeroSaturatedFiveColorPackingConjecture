@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Graphs are finite, simple, and undirected. A subcubic graph has maximum degree at most three. It is zero-saturated if no two vertices of degree three are adjacent.",
+      "id": "domain_and_zero_saturation",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n    let inTriangle (v : V) : Prop :=\n      ∃ a b : V, G.Adj v a ∧ G.Adj a b ∧ G.Adj b v\n    let inFourCycle (v : V) : Prop :=\n      ∃ a b c : V,\n        v ≠ b ∧ a ≠ c ∧ G.Adj v a ∧ G.Adj a b ∧ G.Adj b c ∧ G.Adj c v\n    let figureEdge (a b : Fin 6) : Prop :=\n      (a = 0 ∧ b = 2) ∨ (a = 1 ∧ b = 2) ∨\n      (a = 0 ∧ b = 3) ∨ (a = 1 ∧ b = 3) ∨\n      (a = 0 ∧ b = 4) ∨ (a = 4 ∧ b = 5) ∨ (a = 1 ∧ b = 5)\n    let isFigureOne : Prop :=\n      ∃ e : Fin 6 ≃ V,\n        ∀ a b : Fin 6, G.Adj (e a) (e b) ↔ (figureEdge a b ∨ figureEdge b a)\n    (∀ v, G.degree v ≤ 3) →\n    (∀ v u, G.degree v = 3 → G.Adj v u → G.degree u ≠ 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local girth $g(v)$ is the length of a shortest cycle containing $v$, or $\\infty$ if none exists. For a graph with a vertex of degree three, $g_3(G)=\\max\\{g(v):d_G(v)=3\\}$. Thus $g_3(G)=4$ means every vertex of degree three lies on a triangle or a four-cycle, and at least one such vertex lies on a four-cycle and on no triangle.",
+      "id": "local_girth_maximum",
+      "lean_fragment": "    let inTriangle (v : V) : Prop :=\n      ∃ a b : V, G.Adj v a ∧ G.Adj a b ∧ G.Adj b v\n    let inFourCycle (v : V) : Prop :=\n      ∃ a b c : V,\n        v ≠ b ∧ a ≠ c ∧ G.Adj v a ∧ G.Adj a b ∧ G.Adj b c ∧ G.Adj c v\n    let figureEdge (a b : Fin 6) : Prop :=\n      (a = 0 ∧ b = 2) ∨ (a = 1 ∧ b = 2) ∨\n      (a = 0 ∧ b = 3) ∨ (a = 1 ∧ b = 3) ∨\n      (a = 0 ∧ b = 4) ∨ (a = 4 ∧ b = 5) ∨ (a = 1 ∧ b = 5)\n    let isFigureOne : Prop :=\n      ∃ e : Fin 6 ≃ V,\n        ∀ a b : Fin 6, G.Adj (e a) (e b) ↔ (figureEdge a b ∨ figureEdge b a)\n    (∀ v, G.degree v ≤ 3) →\n    (∀ v u, G.degree v = 3 → G.Adj v u → G.degree u ≠ 3) →\n    (∀ v, G.degree v = 3 → inTriangle v ∨ inFourCycle v) →\n    (∃ v, G.degree v = 3 ∧ inFourCycle v ∧ ¬ inTriangle v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $G_1$ consists of two endpoints joined by three internally vertex-disjoint paths of lengths $2,2,3$, as drawn in Figure Two. The exception excludes graphs isomorphic to $G_1$.",
+      "id": "whole_graph_exception",
+      "lean_fragment": "    let figureEdge (a b : Fin 6) : Prop :=\n      (a = 0 ∧ b = 2) ∨ (a = 1 ∧ b = 2) ∨\n      (a = 0 ∧ b = 3) ∨ (a = 1 ∧ b = 3) ∨\n      (a = 0 ∧ b = 4) ∨ (a = 4 ∧ b = 5) ∨ (a = 1 ∧ b = 5)\n    let isFigureOne : Prop :=\n      ∃ e : Fin 6 ≃ V,\n        ∀ a b : Fin 6, G.Adj (e a) (e b) ↔ (figureEdge a b ∨ figureEdge b a)\n    (∀ v, G.degree v ≤ 3) →\n    (∀ v u, G.degree v = 3 → G.Adj v u → G.degree u ≠ 3) →\n    (∀ v, G.degree v = 3 → inTriangle v ∨ inFourCycle v) →\n    (∃ v, G.degree v = 3 ∧ inFourCycle v ∧ ¬ inTriangle v) →\n    ¬ isFigureOne →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every zero-saturated subcubic graph $G$ with $g_3(G)=4$ and $G\\not\\cong G_1$ admits a $(2,2,2,2,4)$-packing coloring.",
+      "id": "positive_source_statement",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n    let inTriangle (v : V) : Prop :=\n      ∃ a b : V, G.Adj v a ∧ G.Adj a b ∧ G.Adj b v\n    let inFourCycle (v : V) : Prop :=\n      ∃ a b c : V,\n        v ≠ b ∧ a ≠ c ∧ G.Adj v a ∧ G.Adj a b ∧ G.Adj b c ∧ G.Adj c v\n    let figureEdge (a b : Fin 6) : Prop :=\n      (a = 0 ∧ b = 2) ∨ (a = 1 ∧ b = 2) ∨\n      (a = 0 ∧ b = 3) ∨ (a = 1 ∧ b = 3) ∨\n      (a = 0 ∧ b = 4) ∨ (a = 4 ∧ b = 5) ∨ (a = 1 ∧ b = 5)\n    let isFigureOne : Prop :=\n      ∃ e : Fin 6 ≃ V,\n        ∀ a b : Fin 6, G.Adj (e a) (e b) ↔ (figureEdge a b ∨ figureEdge b a)\n    (∀ v, G.degree v ≤ 3) →\n    (∀ v u, G.degree v = 3 → G.Adj v u → G.degree u ≠ 3) →\n    (∀ v, G.degree v = 3 → inTriangle v ∨ inFourCycle v) →\n    (∃ v, G.degree v = 3 ∧ inFourCycle v ∧ ¬ inTriangle v) →\n    ¬ isFigureOne →\n    ∃ color : V → Fin 5, ∀ u v, u ≠ v → color u = color v →\n      if color u = 4 then (4 : ℕ∞) < G.edist u v else (2 : ℕ∞) < G.edist u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $(2,2,2,2,4)$-packing coloring uses five labeled classes, any of which may be empty. Distinct vertices in the same one of the first four classes must have distance greater than $2$, and distinct vertices in the fifth class must have distance greater than $4$. Vertices in different connected components have distance $\\infty$.",
+      "id": "five_labels_and_strict_distance",
+      "lean_fragment": "    ∃ color : V → Fin 5, ∀ u v, u ≠ v → color u = color v →\n      if color u = 4 then (4 : ℕ∞) < G.edist u v else (2 : ℕ∞) < G.edist u v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0f7b9452ee5d8ebb5255863182a34c0af7970a90",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses local-girth equality with a universal short-cycle condition and a witness attaining four. It records the exception up to whole-graph isomorphism and gives each packing distance condition explicitly.",
+      "credit": "Ayman El Zein and Maidoun Mortada posed the conjecture in the second zero-saturation entry of the Conjectured column of Table One in the first arXiv version. The exception is the left-hand graph of their Figure Two.",
+      "motivation": "The summary table places two five-color sequences side by side. In the zero-saturated case with degree-three local girth four, the conjecture raises the fifth threshold from three to four and carries the same named exception.",
+      "statement": "Every zero-saturated subcubic graph $G$ with $g_3(G)=4$ and $G\\not\\cong G_1$ admits a $(2,2,2,2,4)$-packing coloring.",
+      "title": "Five-color packing conjecture for zero-saturated subcubic graphs"
+    },
+    "zh": {
+      "contribution": "形式化用短环的全称条件及达到四的见证表达局部围长最大值，用整图同构识别例外图，并明确各颜色类内的严格距离条件。",
+      "credit": "Ayman El Zein 和 Maidoun Mortada 在预印本第一版表一猜想栏中提出零饱和图的第二项猜想。该猜想的例外图见两位作者的图二左图。",
+      "motivation": "论文汇总表并列给出两个五色序列。在三度顶点局部围长为四的零饱和情形中，猜想把第五种颜色的距离阈值从三提高到四，并保留同一个例外图。",
+      "statement": "每个满足 $g_3(G)=4$ 且 $G\\not\\cong G_1$ 的零饱和次三次图 $G$ 都具有 $(2,2,2,2,4)$-填充染色。",
+      "title": "零饱和次三次图的五色填充染色猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-105930-860A-ElZeinMortadaZeroSaturatedFiveColorPackingConjecture",
+  "review_scope": {
+    "boundary_cases": "The local-girth maximum of four needs a degree-three vertex. Unused labels are allowed, and cross-component distances are infinite.",
+    "correspondence": {
+      "conclusion": "There exists a five-label packing coloring with four distance-two classes and one distance-four class, all with strict inequalities.",
+      "correspondence": "The short-cycle premises give exactly the printed local-girth maximum, and the adjacency bijection fixes the figure up to isomorphism.",
+      "definitions": "Pages two and three give the graph class, packing coloring and local girth. The left graph in Figure Two supplies the exception.",
+      "hypotheses": "The graph is finite, simple and undirected, subcubic and zero-saturated, with degree-three local girth exactly four and the whole-graph exception.",
+      "reviewer": "site-review-qo3jWJYOg0S-K_-T3QwJdZGoRqPLY0e99u5rQDMXHsw",
+      "scope": "The audit follows the printed table row and records the positive conjecture on the full finite graph domain.",
+      "source_statement": "The conjectural cell on page four is the second zero-saturation entry in the Conjectured column of Table One."
+    },
+    "dependencies": "Mathlib supplies simple graphs, graph degree, adjacency and extended distance. The printed source fixes the exact graph and palette.",
+    "domains": "Finite simple undirected graphs are represented on finite types with decidable equality and adjacency.",
+    "nonvacuity": "A four-cycle with one attached leaf satisfies zero saturation and the required local girth. Its vertex count excludes isomorphism to the figure.",
+    "preparer": "site-publication-0f7b9452ee5d8ebb5255863182a34c0af7970a90",
+    "reviewer": "site-review-qo3jWJYOg0S-K_-T3QwJdZGoRqPLY0e99u5rQDMXHsw",
+    "source_sha256": "46097100e6dfa6bb4daf32eb904a9323422e663adb0bbec26c3a371e62f0acf5",
+    "target_digest": "de36387df688f30b6cfa1506e35fbf63cc2b53da43d9fbc18aa944d5dab9a236"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ayman El Zein",
+      "Maidoun Mortada"
+    ],
+    "locator": "Page four, Table One, second zero-saturation entry in the Conjectured column",
+    "path": "README.md",
+    "prior_credit": "Ayman El Zein and Maidoun Mortada posed this conjecture in the summary table and identified its exceptional graph in Figure Two.",
+    "revision": "0f7b9452ee5d8ebb5255863182a34c0af7970a90",
+    "sha256": "46097100e6dfa6bb4daf32eb904a9323422e663adb0bbec26c3a371e62f0acf5"
+  },
+  "source_digest": "46097100e6dfa6bb4daf32eb904a9323422e663adb0bbec26c3a371e62f0acf5",
+  "sources": {
+    "README.md": {
+      "sha256": "46097100e6dfa6bb4daf32eb904a9323422e663adb0bbec26c3a371e62f0acf5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n    let inTriangle (v : V) : Prop :=\n      ∃ a b : V, G.Adj v a ∧ G.Adj a b ∧ G.Adj b v\n    let inFourCycle (v : V) : Prop :=\n      ∃ a b c : V,\n        v ≠ b ∧ a ≠ c ∧ G.Adj v a ∧ G.Adj a b ∧ G.Adj b c ∧ G.Adj c v\n    let figureEdge (a b : Fin 6) : Prop :=\n      (a = 0 ∧ b = 2) ∨ (a = 1 ∧ b = 2) ∨\n      (a = 0 ∧ b = 3) ∨ (a = 1 ∧ b = 3) ∨\n      (a = 0 ∧ b = 4) ∨ (a = 4 ∧ b = 5) ∨ (a = 1 ∧ b = 5)\n    let isFigureOne : Prop :=\n      ∃ e : Fin 6 ≃ V,\n        ∀ a b : Fin 6, G.Adj (e a) (e b) ↔ (figureEdge a b ∨ figureEdge b a)\n    (∀ v, G.degree v ≤ 3) →\n    (∀ v u, G.degree v = 3 → G.Adj v u → G.degree u ≠ 3) →\n    (∀ v, G.degree v = 3 → inTriangle v ∨ inFourCycle v) →\n    (∃ v, G.degree v = 3 ∧ inFourCycle v ∧ ¬ inTriangle v) →\n    ¬ isFigureOne →\n    ∃ color : V → Fin 5, ∀ u v, u ≠ v → color u = color v →\n      if color u = 4 then (4 : ℕ∞) < G.edist u v else (2 : ℕ∞) < G.edist u v\n",
+    "state": "preparing",
+    "target_digest": "de36387df688f30b6cfa1506e35fbf63cc2b53da43d9fbc18aa944d5dab9a236"
+  },
+  "target_id": "proposition"
+}
