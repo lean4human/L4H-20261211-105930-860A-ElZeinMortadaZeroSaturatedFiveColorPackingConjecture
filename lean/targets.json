@@ -24,6 +24,30 @@
           "value": "该猜想在对应已证条目的零饱和情形和图形例外下，问第五个颜色类能否满足更严格的距离要求。"
         }
       },
+      "review": {
+        "boundary_cases": "The local-girth maximum of four needs a degree-three vertex. Unused labels are allowed, and cross-component distances are infinite.",
+        "correspondence": {
+          "conclusion": "There exists a five-label packing coloring with four distance-two classes and one distance-four class, all with strict inequalities.",
+          "correspondence": "The short-cycle premises give exactly the printed local-girth maximum, and the adjacency bijection fixes the figure up to isomorphism.",
+          "definitions": "Pages two and three give the graph class, packing coloring and local girth. The left graph in Figure Two supplies the exception.",
+          "hypotheses": "The graph is finite, simple and undirected, subcubic and zero-saturated, with degree-three local girth exactly four and the whole-graph exception.",
+          "reviewer": "site-review-qo3jWJYOg0S-K_-T3QwJdZGoRqPLY0e99u5rQDMXHsw",
+          "scope": "The audit follows the printed table row and records the positive conjecture on the full finite graph domain.",
+          "source_statement": "The conjectural cell on page four is the second zero-saturation entry in the Conjectured column of Table One."
+        },
+        "dependencies": "Mathlib supplies simple graphs, graph degree, adjacency and extended distance. The printed source fixes the exact graph and palette.",
+        "domains": "Finite simple undirected graphs are represented on finite types with decidable equality and adjacency.",
+        "evidence": {
+          "audit_sha256": "ee640ee6f5876462762e289c04f68b557b990e417d4aa35b68abe6a801c7b7de",
+          "owner_pull_request": 1,
+          "proposal_sha256": "310545673ffc813f668ee11f9b5d76808eb05dc6e4e4a3052c5e92636e083fd7"
+        },
+        "nonvacuity": "A four-cycle with one attached leaf satisfies zero saturation and the required local girth. Its vertex count excludes isomorphism to the figure.",
+        "preparer": "site-publication-0f7b9452ee5d8ebb5255863182a34c0af7970a90",
+        "reviewer": "site-review-qo3jWJYOg0S-K_-T3QwJdZGoRqPLY0e99u5rQDMXHsw",
+        "source_sha256": "46097100e6dfa6bb4daf32eb904a9323422e663adb0bbec26c3a371e62f0acf5",
+        "target_digest": "de36387df688f30b6cfa1506e35fbf63cc2b53da43d9fbc18aa944d5dab9a236"
+      },
       "source": {
         "authors": [
           "Ayman El Zein",
@@ -35,7 +59,7 @@
         "revision": "0f7b9452ee5d8ebb5255863182a34c0af7970a90",
         "sha256": "46097100e6dfa6bb4daf32eb904a9323422e663adb0bbec26c3a371e62f0acf5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "de36387df688f30b6cfa1506e35fbf63cc2b53da43d9fbc18aa944d5dab9a236"
     }
   }
