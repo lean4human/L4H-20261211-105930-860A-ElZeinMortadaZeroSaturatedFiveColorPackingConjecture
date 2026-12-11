@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Use the primary definition on page two. The immediately following paraphrase about neighbors of degree two is inexact in the presence of leaves.",
+      "clause": "domain_and_zero_saturation",
+      "conclusion": "These premises determine the zero-saturated subcubic graph domain for the positive coloring assertion.",
+      "definitions": "Subcubic means degree at most three. Zero saturation means no adjacent vertices both have degree three.",
+      "dependencies": "Mathlib supplies finite simple graphs and degree. Decidable equality and adjacency can be supplied on any finite simple graph.",
+      "hypotheses": "The degree bound is universal, and every neighbor of a degree-three vertex must have degree different from three.",
+      "nonvacuity": "A four-cycle with one attached leaf has one degree-three vertex, so it satisfies zero saturation.",
+      "quantifiers": "The graph is universally quantified over arbitrary finite types and simple undirected adjacency.",
+      "scope_and_credit": "El Zein and Mortada state the graph domain and the primary saturation definition on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A degree-three vertex on no short cycle fails the upper bound. An empty degree-three set fails the witness premise.",
+      "clause": "local_girth_maximum",
+      "conclusion": "These two premises give exactly a maximum of four for shortest cycle lengths over the degree-three vertices.",
+      "definitions": "The triangle and four-cycle predicates test lengths three and four. Looplessness gives the consecutive inequalities, and the two opposite inequalities ensure a genuine four-cycle.",
+      "dependencies": "The Lean predicates use simple-graph adjacency and the paper’s shortest-cycle definition. Four-cycles may have chords.",
+      "hypotheses": "Each degree-three vertex lies on a triangle or four-cycle. Some degree-three vertex lies on a four-cycle and on no triangle.",
+      "nonvacuity": "The unique degree-three vertex of a four-cycle with an attached leaf has shortest cycle length four.",
+      "quantifiers": "The upper bound quantifies over every degree-three vertex and attaining four requires a degree-three witness.",
+      "scope_and_credit": "The displayed maximum on page three and the short cycle at a chosen degree-three vertex on page six resolve the prose immediately following the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph with an exceptional component may still meet the premise. The conjectural row introduces no connectivity condition.",
+      "clause": "whole_graph_exception",
+      "conclusion": "The positive packing conclusion applies to every graph that satisfies the other hypotheses and lies outside this isomorphism class.",
+      "definitions": "The seven edges make three internally vertex-disjoint paths of lengths two, two and three joining the same endpoints.",
+      "dependencies": "Adjacency must be preserved and reflected by the bijection, and the seven edges come directly from the vector drawing on page twenty-four.",
+      "hypotheses": "The premise excludes whole-graph isomorphism to the six-vertex graph shown on the left in Figure Two.",
+      "nonvacuity": "The five-vertex four-cycle with a leaf meets the graph hypotheses and differs in vertex count from the exception.",
+      "quantifiers": "The comparison quantifies over bijections from the six figure vertices to all vertices of the input graph and over all pairs of figure vertices.",
+      "scope_and_credit": "The exception appears in Table One and Figure Two. The proof of the adjacent weaker theorem begins by restricting to connected graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The table row is read as printed and includes disconnected graphs. The degree-three witness enforces exact equality of the local-girth maximum.",
+      "clause": "positive_source_statement",
+      "conclusion": "The exact conclusion is the existence of a packing coloring with five labels and thresholds two, two, two, two and four.",
+      "definitions": "The input has the finite simple graph domain, zero saturation, the stated local-girth maximum and the named isomorphism exception.",
+      "dependencies": "Pages two and three give the definitions, page four gives the conjecture and page twenty-four fixes the graph. The target imports Mathlib.",
+      "hypotheses": "All the graph hypotheses precede the coloring requirement, and the distance comparison applies when distinct vertices have equal assigned labels.",
+      "nonvacuity": "A four-cycle with a leaf satisfies the hypotheses and admits a different label at each of its five vertices.",
+      "quantifiers": "The graph is universal and a coloring exists after all graph premises. The condition on a coloring then quantifies over all distinct same-color pairs.",
+      "scope_and_credit": "Ayman El Zein and Maidoun Mortada pose the second zero-saturation table conjecture in version one. Their numbered Conjecture Three concerns another palette and graph class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Classes may be empty and identical thresholds do not merge their labels. Unreachable pairs satisfy either finite threshold.",
+      "clause": "five_labels_and_strict_distance",
+      "conclusion": "Distance is strictly greater than two in each of the first four classes and strictly greater than four in the fifth class.",
+      "definitions": "The five fibers are the five classes. The fifth label has zero-based index four. Extended graph distance assigns infinity to disconnected pairs.",
+      "dependencies": "The strict inequalities come from the definition on page two, and the thresholds come from the conjectural table cell on page four.",
+      "hypotheses": "Only distinct vertices of the same class must meet the appropriate threshold, depending on that shared color label.",
+      "nonvacuity": "A five-vertex graph satisfying the hypotheses can use all five labels with one vertex per class.",
+      "quantifiers": "For a single assignment of five labels, every pair of distinct vertices assigned the same label is tested.",
+      "scope_and_credit": "The fifth threshold in the neighboring proven cell is three. The independent conjectural entry uses four, as the frozen statement and Lean target require.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "310545673ffc813f668ee11f9b5d76808eb05dc6e4e4a3052c5e92636e083fd7",
+  "repository": "lean4human/L4H-20261211-105930-860A-ElZeinMortadaZeroSaturatedFiveColorPackingConjecture",
+  "reviewer_operation": "site-review-qo3jWJYOg0S-K_-T3QwJdZGoRqPLY0e99u5rQDMXHsw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second zero-saturation entry in the Conjectured column of Table One is the full assertion under review. The introduction gives the domain, saturation, local girth and strict packing inequalities. The displayed maximum on page three is captured by a universal upper bound and a witness realizing four. Figure Two fixes the six-vertex exceptional graph, and the frozen positive conclusion asserts a coloring using the five printed thresholds.",
+  "source_digest": "46097100e6dfa6bb4daf32eb904a9323422e663adb0bbec26c3a371e62f0acf5",
+  "target_id": "proposition"
+}
