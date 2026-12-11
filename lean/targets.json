@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-105930-860A-ElZeinMortadaZeroSaturatedFiveColorPackingConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Every zero-saturated subcubic graph $G$ with $g_3(G)=4$ and $G\\not\\cong G_1$ admits a $(2,2,2,2,4)$-packing coloring.",
+          "title": "Five-color packing conjecture for zero-saturated subcubic graphs",
+          "value": "This conjecture asks whether the fifth color class can meet a stronger distance requirement for the same zero-saturation case and exceptional graph considered in the corresponding proved entry."
+        },
+        "zh": {
+          "statement": "每个满足 $g_3(G)=4$ 且 $G\\not\\cong G_1$ 的零饱和次三次图 $G$ 都具有 $(2,2,2,2,4)$-填充染色。",
+          "title": "零饱和次三次图的五色填充染色猜想",
+          "value": "该猜想在对应已证条目的零饱和情形和图形例外下，问第五个颜色类能否满足更严格的距离要求。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ayman El Zein",
+          "Maidoun Mortada"
+        ],
+        "locator": "Page four, Table One, second zero-saturation entry in the Conjectured column",
+        "path": "README.md",
+        "prior_credit": "Ayman El Zein and Maidoun Mortada posed this conjecture in the summary table and identified its exceptional graph in Figure Two.",
+        "revision": "0f7b9452ee5d8ebb5255863182a34c0af7970a90",
+        "sha256": "46097100e6dfa6bb4daf32eb904a9323422e663adb0bbec26c3a371e62f0acf5"
+      },
+      "state": "preparing",
+      "target_digest": "de36387df688f30b6cfa1506e35fbf63cc2b53da43d9fbc18aa944d5dab9a236"
+    }
+  }
 }
